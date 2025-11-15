@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${producto.id != null} ? 'Editar Producto' : 'Nuevo Producto'">AgroMarket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header" th:classappend="${producto.id != null} ? 'bg-warning' : 'bg-success'">
+                        <h4 class="card-title mb-0 text-white" th:text="${producto.id != null} ? '✏️ Editar Producto' : ' Nuevo Producto'"></h4>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/productos/guardar}" th:object="${producto}" method="post">
+                            <input type="hidden" th:field="*{id}"/>
+                            
+                            <div class="mb-3">
+                                <label class="form-label"> Nombre del Producto</label>
+                                <input type="text" th:field="*{nombre}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid' : ''"
+                                       placeholder="Ingrese el nombre del producto">
+                                <div th:errors="*{nombre}" class="invalid-feedback"></div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label"> Categoría</label>
+                                <select th:field="*{categoria}" class="form-control"
+                                        th:classappend="${#fields.hasErrors('categoria')} ? 'is-invalid' : ''">
+                                    <option value="">Seleccione categoría</option>
+                                    <option value="FERTILIZANTE">Fertilizante</option>
+                                    <option value="SEMILLA">Semilla</option>
+                                    <option value="HERRAMIENTA">Herramienta Agrícola</option>
+                                    <option value="INSUMOS">Insumos Agrícolas</option>
+                                    <option value="OTRO">Otro</option>
+                                </select>
+                                <div th:errors="*{categoria}" class="invalid-feedback"></div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label"> Unidad de Medida</label>
+                                <select th:field="*{unidadMedida}" class="form-control"
+                                        th:classappend="${#fields.hasErrors('unidadMedida')} ? 'is-invalid' : ''">
+                                    <option value="">Seleccione unidad</option>
+                                    <option value="kg">Kilogramos (kg)</option>
+                                    <option value="litros">Litros</option>
+                                    <option value="unidades">Unidades</option>
+                                    <option value="sacos">Sacos</option>
+                                    <option value="cajas">Cajas</option>
+                                    <option value="bidones">Bidones</option>
+                                </select>
+                                <div th:errors="*{unidadMedida}" class="invalid-feedback"></div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label"> Precio Unitario (S/)</label>
+                                <input type="number" step="0.01" th:field="*{precioUnitario}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('precioUnitario')} ? 'is-invalid' : ''"
+                                       placeholder="0.00">
+                                <div th:errors="*{precioUnitario}" class="invalid-feedback"></div>
+                            </div>
+                            
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <button type="submit" class="btn btn-primary"> Guardar Producto</button>
+                                <a th:href="@{/productos}" class="btn btn-secondary"> Cancelar</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

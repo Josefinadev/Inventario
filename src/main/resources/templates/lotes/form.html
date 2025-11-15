@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Lote - AgroMarket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header" th:classappend="${lote.id != null ? 'bg-warning' : 'bg-success'}">
+                        <h4 class="card-title mb-0 text-white">
+                            <span th:if="${lote.id != null}">✏️ Editar Lote</span>
+                            <span th:if="${lote.id == null}">📦 Nuevo Lote</span>
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${error}" class="alert alert-danger"> 
+                            <span th:text="${error}"></span>
+                        </div>
+                        <div class="alert alert-info">
+                            <strong>Producto:</strong> <span th:text="${lote.producto.nombre}"></span>
+                        </div>
+                        
+                        <form th:action="@{/lotes/guardar}" th:object="${lote}" method="post">
+                            <input type="hidden" th:field="*{id}"/>
+                            <input type="hidden" th:field="*{producto.id}"/>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">🏷️ Código de Lote</label>
+                                <input type="text" th:field="*{codigoLote}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('codigoLote')} ? 'is-invalid' : ''"
+                                       placeholder="Ej: LOTE-001-2024">
+                                <div class="form-text">Código único que identifica el lote</div>
+                                <div th:errors="*{codigoLote}" class="invalid-feedback"></div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">📅 Fecha de Vencimiento</label>
+                                <input type="date" th:field="*{fechaVencimiento}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('fechaVencimiento')} ? 'is-invalid' : ''">
+                                <div class="form-text">Fecha en la que el producto vence (debe ser futura)</div>
+                                <div th:errors="*{fechaVencimiento}" class="invalid-feedback"></div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label"> Cantidad Disponible</label>
+                                <input type="number" th:field="*{cantidadDisponible}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('cantidadDisponible')} ? 'is-invalid' : ''"
+                                       placeholder="0" min="1">
+                                <div class="form-text" th:text="'Cantidad en ' + ${lote.producto.unidadMedida}"></div>
+                                <div th:errors="*{cantidadDisponible}" class="invalid-feedback"></div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label"> Almacén</label>
+                                <input type="text" th:field="*{almacen}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('almacen')} ? 'is-invalid' : ''"
+                                       placeholder="Ej: Almacén Central, Bodega Norte">
+                                <div class="form-text">Ubicación donde se almacena el lote</div>
+                                <div th:errors="*{almacen}" class="invalid-feedback"></div>
+                            </div>
+                            
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <button type="submit" class="btn btn-primary">
+                                    <span th:if="${lote.id != null}">Actualizar Lote</span>
+                                    <span th:if="${lote.id == null}"> Guardar Lote</span>
+                                </button>
+                                    <a href="#" class="btn btn-secondary btn-sm" onclick="history.back(); return false;">❌ Cancelar</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
